@@ -300,8 +300,8 @@
                         <tr>
                             <td><%= (entry.description || `PRODUCT #${index + 1}`).toUpperCase() %></td>
                             <td class="text-center"><%= entry.qty %></td>
-                            <td class="text-right">$<%= entry.rate.toFixed(2) %></td>
-                            <td class="text-right">$<%= (entry.amount || entry.qty * entry.rate).toFixed(2) %></td>
+                            <td class="text-right">₹<%= entry.rate.toFixed(2) %></td>
+                            <td class="text-right">₹<%= (entry.amount || entry.qty * entry.rate).toFixed(2) %></td>
                         </tr>
                     <% }); %>
                 </tbody>
@@ -313,23 +313,23 @@
             <div class="summary">
                 <div class="summary-row">
                     <span>SUBTOTAL:</span>
-                    <span>$<%= subtotal.toFixed(2) %></span>
+                    <span>₹<%= subtotal.toFixed(2) %></span>
                 </div>
                 <% if (tax > 0) { %>
                 <div class="summary-row">
                     <span>TAX (<%= ((tax/subtotal)*100).toFixed(0) %>%):</span>
-                    <span>$<%= tax.toFixed(2) %></span>
+                    <span>₹<%= tax.toFixed(2) %></span>
                 </div>
                 <% } %>
                 <% if (discount > 0) { %>
                 <div class="summary-row">
                     <span>DISCOUNT:</span>
-                    <span>-$<%= discount.toFixed(2) %></span>
+                    <span>-₹<%= discount.toFixed(2) %></span>
                 </div>
                 <% } %>
                 <div class="summary-row total">
                     <span>AMOUNT DUE:</span>
-                    <span>$<%= total.toFixed(2) %></span>
+                    <span>₹<%= total.toFixed(2) %></span>
                 </div>
             </div>
         </div>
