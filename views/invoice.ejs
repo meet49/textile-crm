@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice <%= invoiceNo %></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            background-color: #F5F1E8;
+            padding: 40px;
+            color: #2C2C2C;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #F5F1E8;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        .invoice-title {
+            font-size: 64px;
+            font-family: 'Brush Script MT', cursive;
+            color: #8B6F47;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .company-logo {
+            text-align: center;
+        }
+
+        .company-logo img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 8px;
+        }
+
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: #C8A882;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+        }
+
+        .company-logo-text {
+            font-size: 9px;
+            color: #2C2C2C;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+
+        .invoice-to, .invoice-details {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 9px;
+            font-weight: 600;
+            color: #2C2C2C;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .client-name {
+            font-size: 11px;
+            font-weight: 600;
+            color: #2C2C2C;
+            margin-bottom: 5px;
+        }
+
+        .client-details {
+            font-size: 9px;
+            color: #5C5C5C;
+            line-height: 1.6;
+        }
+
+        .invoice-details {
+            text-align: right;
+        }
+
+        .invoice-meta {
+            font-size: 9px;
+            color: #5C5C5C;
+            line-height: 1.8;
+        }
+
+        .table-container {
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #E8DCC8;
+        }
+
+        th {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 9px;
+            font-weight: 600;
+            color: #2C2C2C;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        th.text-center {
+            text-align: center;
+        }
+
+        th.text-right {
+            text-align: right;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #E8DCC8;
+        }
+
+        tbody tr:last-child {
+            border-bottom: 2px solid #D4C4A8;
+        }
+
+        td {
+            padding: 16px 15px;
+            font-size: 9px;
+            color: #2C2C2C;
+        }
+
+        td.text-center {
+            text-align: center;
+        }
+
+        td.text-right {
+            text-align: right;
+        }
+
+        .summary-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 60px;
+        }
+
+        .summary {
+            width: 250px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 9px;
+            color: #2C2C2C;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #D4C4A8;
+            padding-top: 15px;
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 10px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .footer-title {
+            font-size: 9px;
+            font-weight: 600;
+            color: #2C2C2C;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-details, .company-details {
+            font-size: 8px;
+            color: #5C5C5C;
+            line-height: 1.8;
+        }
+
+        .company-info {
+            margin-top: 25px;
+        }
+
+        .thank-you-section {
+            text-align: center;
+            flex: 1;
+        }
+
+        .thank-you {
+            font-size: 48px;
+            font-family: 'Brush Script MT', cursive;
+            color: #8B6F47;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-size: 28px;
+            font-family: 'Brush Script MT', cursive;
+            color: #5C5C5C;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="invoice-title">Invoice</div>
+            <div class="company-logo">
+                <% if (companyLogo) { %>
+                    <img src="<%= companyLogo %>" alt="Company Logo">
+                <% } else { %>
+                    <div class="logo-placeholder">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="#8B6F47">
+                            <path d="M12 2L4 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-8-5z"/>
+                        </svg>
+                    </div>
+                <% } %>
+                <div class="company-logo-text">
+                    YOUR BUSINESS<br>
+                    NAME AND LOGO
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <div class="invoice-to">
+                <div class="section-title">INVOICE TO:</div>
+                <div class="client-name"><%= client.name.toUpperCase() %></div>
+                <div class="client-details">
+                    <%= client.address || 'ADDRESS' %><br>
+                    <%= client.phone || 'PHONE NUMBER' %><br>
+                    <%= client.email || 'EMAIL' %>
+                </div>
+            </div>
+            <div class="invoice-details">
+                <div class="invoice-meta">
+                    INVOICE #: <%= invoiceNo %><br>
+                    INVOICE DATE: <%= invoiceDate %><br>
+                    DUE DATE: <%= dueDate %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th class="text-center">QUANTITY</th>
+                        <th class="text-right">PRICE</th>
+                        <th class="text-right">AMOUNT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% entries.forEach((entry, index) => { %>
+                        <tr>
+                            <td><%= (entry.description || `PRODUCT #${index + 1}`).toUpperCase() %></td>
+                            <td class="text-center"><%= entry.qty %></td>
+                            <td class="text-right">$<%= entry.rate.toFixed(2) %></td>
+                            <td class="text-right">$<%= (entry.amount || entry.qty * entry.rate).toFixed(2) %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-section">
+            <div class="summary">
+                <div class="summary-row">
+                    <span>SUBTOTAL:</span>
+                    <span>$<%= subtotal.toFixed(2) %></span>
+                </div>
+                <% if (tax > 0) { %>
+                <div class="summary-row">
+                    <span>TAX (<%= ((tax/subtotal)*100).toFixed(0) %>%):</span>
+                    <span>$<%= tax.toFixed(2) %></span>
+                </div>
+                <% } %>
+                <% if (discount > 0) { %>
+                <div class="summary-row">
+                    <span>DISCOUNT:</span>
+                    <span>-$<%= discount.toFixed(2) %></span>
+                </div>
+                <% } %>
+                <div class="summary-row total">
+                    <span>AMOUNT DUE:</span>
+                    <span>$<%= total.toFixed(2) %></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="payment-info">
+                <div class="footer-title">PAYMENT METHODS:</div>
+                <div class="payment-details">
+                    PAYPAL: <%= paymentDetails.paypal || 'yourcompany@email.com' %><br>
+                    BANK NAME: <%= paymentDetails.bank || 'xx bank' %>
+                </div>
+
+                <div class="company-info">
+                    <div class="footer-title"><%= companyDetails.name || 'YOUR COMPANY NAME' %></div>
+                    <div class="company-details">
+                        <%= companyDetails.address || 'Company address' %><br>
+                        <%= companyDetails.city || 'City, State' %><br>
+                        <%= companyDetails.phone || '+91 00000 00000' %><br>
+                        <%= companyDetails.website || 'www.yourwebsite.com' %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="thank-you-section">
+                <div class="thank-you">Thank you!</div>
+                <div class="signature">Signature</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
