@@ -27,3 +27,42 @@ exports.listEntries = async (req, res) => {
     }
 }
 
+exports.getEntryById = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const entry = await ProductionEntry.findById(id);
+        if (!entry) {
+            return sendErrorResponse(res, { message: 'Production entry not found' }, 404);
+        }
+        return sendSuccessResponse(res, { data: entry });
+    } catch (error) {
+        return sendErrorResponse(res, { message: error.message }, 400);
+    }
+}
+
+exports.updateEntry = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const entry = await ProductionEntry.findByIdAndUpdate(id, req.body, { new: true });
+        if (!entry) {
+            return sendErrorResponse(res, { message: 'Production entry not found' }, 404);
+        }
+        return sendSuccessResponse(res, { data: entry });
+    } catch (error) {
+        return sendErrorResponse(res, { message: error.message }, 400);
+    }
+}
+
+exports.deleteEntry = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const entry = await ProductionEntry.findByIdAndDelete(id);
+        if (!entry) {
+            return sendErrorResponse(res, { message: 'Production entry not found' }, 404);
+        }
+        return sendSuccessResponse(res, { message: 'Production entry deleted successfully' });
+    } catch (error) {
+        return sendErrorResponse(res, { message: error.message }, 400);
+    }
+}
+

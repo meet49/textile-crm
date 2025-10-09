@@ -6,7 +6,7 @@ const Invoice = require('../../models/invoice.model');
 const Client = require('../../models/client.model');
 
 router.get('/', controller.listInvoices);
-router.post('/generate', controller.generateInvoice);
+router.post('/', controller.generateInvoice);
 router.get('/:id/pdf', controller.generateInvoicePDF);
 router.patch('/:id/status', controller.updateInvoiceStatus);
 
